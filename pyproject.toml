@@ -5,7 +5,7 @@ description = "This app allows running investigative actions against Google BigQ
 license = "Copyright (c) 2018-2026 Splunk Inc."
 requires-python = ">=3.13, <3.16, !=3.14.*"
 dependencies = [
-    "splunk-soar-sdk>=7.3.1,<8",
+    "splunk-soar-sdk>=8.1.1,<9",
     "google-cloud-bigquery==3.35.1",
     "google-auth>=2.56.0,<3",
     "requests>=2.32,<3",

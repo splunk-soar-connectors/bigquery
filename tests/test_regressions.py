@@ -35,7 +35,9 @@ from src.views.query import display_query_results
 
 @pytest.fixture
 def asset():
-    return Asset(key_json=json.dumps({"project_id": "test-project", "private_key": "not-a-real-key"}))
+    return Asset(
+        key_json=json.dumps({"project_id": "test-project", "private_key": "not-a-real-key"})
+    )
 
 
 @pytest.fixture
@@ -55,7 +57,10 @@ def soar():
 def test_client_uses_asset_credentials_and_project(asset):
     credentials = object()
     with (
-        patch("src.client.service_account.Credentials.from_service_account_info", return_value=credentials) as load,
+        patch(
+            "src.client.service_account.Credentials.from_service_account_info",
+            return_value=credentials,
+        ) as load,
         patch("src.client.bigquery.Client") as constructor,
     ):
         create_client(asset)
@@ -264,7 +269,10 @@ def test_make_request_returns_raw_api_error_and_keeps_auth_on_bigquery(asset):
     session.__enter__.return_value = session
     session.request.return_value = SimpleNamespace(status_code=404, text='{"error":"missing"}')
     with (
-        patch("src.actions.make_request.credentials_and_project", return_value=(credentials, "test-project")),
+        patch(
+            "src.actions.make_request.credentials_and_project",
+            return_value=(credentials, "test-project"),
+        ),
         patch("src.actions.make_request.AuthorizedSession", return_value=session),
     ):
         result = make_request(
@@ -281,7 +289,10 @@ def test_make_request_returns_raw_api_error_and_keeps_auth_on_bigquery(asset):
     assert result.status_code == 404
     assert result.response_body == '{"error":"missing"}'
     kwargs = session.request.call_args.kwargs
-    assert session.request.call_args.args == ("POST", "https://bigquery.googleapis.com/bigquery/v2/projects/test-project/queries")
+    assert session.request.call_args.args == (
+        "POST",
+        "https://bigquery.googleapis.com/bigquery/v2/projects/test-project/queries",
+    )
     assert kwargs["params"] == {"dryRun": True}
     assert kwargs["json"] == {"query": "SELECT 1"}
     assert kwargs["headers"]["X-Goog-User-Project"] == "quota-project"
@@ -302,6 +313,9 @@ def test_make_request_returns_raw_api_error_and_keeps_auth_on_bigquery(asset):
 )
 def test_make_request_rejects_invalid_inputs_before_network(asset, overrides):
     values = {"http_method": "GET", "endpoint": "/bigquery/v2/projects/p/datasets", **overrides}
-    with patch("src.actions.make_request.credentials_and_project") as credentials, pytest.raises(ActionFailure):
+    with (
+        patch("src.actions.make_request.credentials_and_project") as credentials,
+        pytest.raises(ActionFailure),
+    ):
         make_request(BigQueryMakeRequestParams(**values), asset)
     credentials.assert_not_called()

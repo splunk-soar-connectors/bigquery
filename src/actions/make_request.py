@@ -37,7 +37,9 @@ class BigQueryMakeRequestParams(MakeRequestParams):
 def _endpoint(value: str) -> str:
     endpoint = value.strip()
     if not endpoint.startswith("/bigquery/v2/"):
-        raise ActionFailure("Invalid endpoint: provide a BigQuery v2 path beginning with /bigquery/v2/")
+        raise ActionFailure(
+            "Invalid endpoint: provide a BigQuery v2 path beginning with /bigquery/v2/"
+        )
     return endpoint
 
 
@@ -52,7 +54,9 @@ def _headers(value: str | None) -> dict[str, str]:
     if not isinstance(supplied, dict):
         raise ActionFailure("Invalid JSON headers")
     if any(key.lower() in {"authorization", "proxy-authorization", "host"} for key in supplied):
-        raise ActionFailure("Authorization, Host, and Proxy-Authorization headers cannot be overridden")
+        raise ActionFailure(
+            "Authorization, Host, and Proxy-Authorization headers cannot be overridden"
+        )
     headers.update(supplied)
     return headers
 

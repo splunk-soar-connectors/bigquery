@@ -19,7 +19,6 @@ from .actions import register_actions
 from .asset import Asset
 from .client import create_client
 
-
 app = App(
     name="Big Query",
     app_type="information",

@@ -22,7 +22,6 @@ from soar_sdk.params import MakeRequestParams, Param
 from ..asset import Asset
 from ..client import credentials_and_project
 
-
 BASE_URL = "https://bigquery.googleapis.com"
 BIGQUERY_SCOPE = "https://www.googleapis.com/auth/bigquery"
 

@@ -27,7 +27,8 @@ from src.actions.get_results import GetResultsParams, get_results
 from src.actions.list_tables import ListTablesParams, list_tables
 from src.actions.make_request import BigQueryMakeRequestParams, make_request
 from src.actions.run_query import RunQueryParams, run_query
-from src.app import app, test_connectivity as connectivity_action
+from src.app import app
+from src.app import test_connectivity as connectivity_action
 from src.asset import Asset
 from src.client import create_client
 from src.views.query import display_query_results
